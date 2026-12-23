@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rêve</title>
+<meta name="description" content="서윤 — 일상·수영장·뒷태 컷 모음 (총 16컷)">
+<meta name="theme-color" content="#f7f1e6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-generic-192.png">
+<link rel="apple-touch-icon" href="icon-generic-192.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; background: #f7f1e6; color: #33302a; }
+  header { position: sticky; top: 0; z-index: 20; background: rgba(247,241,230,.94); backdrop-filter: blur(6px); border-bottom: 1px solid #e5dac4; padding: 14px 16px 10px; text-align: center; }
+  header h1 { font-size: 22px; letter-spacing: .02em; }
+  header .sub { font-size: 13px; color: #8a7c63; margin-top: 3px; }
+  header .ver { font-size: 11px; color: #b3a586; margin-top: 2px; }
+  nav { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: #6d5f45; background: #fffdf8; border: 1px solid #ddd0b4; border-radius: 999px; padding: 6px 14px; font-size: 13px; }
+  nav a:active { background: #efe6d2; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px 12px 60px; }
+  .hero { border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(90,75,50,.18); cursor: zoom-in; background: #e9dfca; }
+  .hero img { width: 100%; display: block; aspect-ratio: 3/2; object-fit: cover; object-position: center 22%; }
+  section { margin-top: 30px; }
+  section h2 { font-size: 17px; margin: 0 2px 10px; display: flex; align-items: baseline; gap: 8px; }
+  section h2 .cnt { font-size: 12px; color: #fff; background: #a68d5f; border-radius: 999px; padding: 2px 9px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+  .card { border-radius: 12px; overflow: hidden; background: #fffdf8; box-shadow: 0 2px 8px rgba(90,75,50,.12); cursor: zoom-in; }
+  .card img { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; }
+  .card .cap { font-size: 12px; color: #6d5f45; padding: 7px 9px 9px; line-height: 1.35; }
+  footer { text-align: center; font-size: 12px; color: #b3a586; padding: 24px 0 34px; }
+  /* lightbox */
+  #lb { position: fixed; inset: 0; z-index: 50; background: rgba(18,15,10,.96); display: none; flex-direction: column; }
+  #lb.open { display: flex; }
+  #lb .stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; position: relative; }
+  #lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #lb .bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); color: #e8dfca; }
+  #lb .cap { font-size: 14px; }
+  #lb .count { font-size: 12px; color: #a99a7a; }
+  #lb button { background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 999px; width: 44px; height: 44px; font-size: 20px; cursor: pointer; }
+  #lb .navbtn { position: absolute; top: 50%; transform: translateY(-50%); }
+  #lb .prev { left: 10px; } #lb .next { right: 10px; }
+  #lb .close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>서윤</h1>
+  <div class="sub">단발 소녀의 일상 · 수영장 · 뒷태 컷 모음 (총 16컷)</div>
+  <div class="ver">버전 3</div>
+  <nav>
+    <a href="#sec-daily">일상</a>
+    <a href="#sec-pool">수영장</a>
+    <a href="#sec-back">뒷태</a>
+  </nav>
+</header>
+<main>
+  <div class="hero" data-cap="서윤 메인 — 크림 니트, 북카페"><img src="img/seoyun-main.webp" alt="서윤 메인 사진"></div>
+
+  <section id="sec-daily">
+    <h2>일상 <span class="cnt">8</span></h2>
+    <div class="grid">
+      <div class="card" data-cap="파스텔 블루 니트 — 메인 포트레이트"><img loading="lazy" decoding="async" src="img/th/seoyun-d1.webp" alt="서윤 일상 1"><div class="cap">파스텔 블루 니트 — 메인 포트레이트</div></div>
+      <div class="card" data-cap="베이지 가디건 — 소파에서 책 읽기"><img loading="lazy" decoding="async" src="img/th/seoyun-d2.webp" alt="서윤 일상 2"><div class="cap">베이지 가디건 — 소파에서 책 읽기</div></div>
+      <div class="card" data-cap="크림 드레스 — 꽃집"><img loading="lazy" decoding="async" src="img/th/seoyun-d3.webp" alt="서윤 일상 3"><div class="cap">크림 드레스 — 꽃집</div></div>
+      <div class="card" data-cap="버건디 벨벳 — 레스토랑 (긴 머리)"><img loading="lazy" decoding="async" src="img/th/seoyun-d4.webp" alt="서윤 일상 4"><div class="cap">버건디 벨벳 — 레스토랑 (긴 머리)</div></div>
+      <div class="card" data-cap="페일 핑크 새틴 — 꽃집"><img loading="lazy" decoding="async" src="img/th/seoyun-d5.webp" alt="서윤 일상 5"><div class="cap">페일 핑크 새틴 — 꽃집</div></div>
+      <div class="card" data-cap="블랙 오프숄더 — 밤거리"><img loading="lazy" decoding="async" src="img/th/seoyun-d6.webp" alt="서윤 일상 6"><div class="cap">블랙 오프숄더 — 밤거리</div></div>
+      <div class="card" data-cap="크림 니트 — 북카페 (긴 머리)"><img loading="lazy" decoding="async" src="img/th/seoyun-d7.webp" alt="서윤 일상 7"><div class="cap">크림 니트 — 북카페 (긴 머리)</div></div>
+      <div class="card" data-cap="버건디 벨벳 — 레스토랑 (단발)"><img loading="lazy" decoding="async" src="img/th/seoyun-d8.webp" alt="서윤 일상 8"><div class="cap">버건디 벨벳 — 레스토랑 (단발)</div></div>
+    </div>
+  </section>
+
+  <section id="sec-pool">
+    <h2>수영장 <span class="cnt">2</span></h2>
+    <div class="grid">
+      <div class="card" data-cap="네이비 원피스 — 리조트 풀 걷기"><img loading="lazy" decoding="async" src="img/th/seoyun-p1.webp" alt="서윤 수영장 1"><div class="cap">네이비 원피스 — 리조트 풀 걷기</div></div>
+      <div class="card" data-cap="딥레드 원피스 — 선베드"><img loading="lazy" decoding="async" src="img/th/seoyun-p2.webp" alt="서윤 수영장 2"><div class="cap">딥레드 원피스 — 선베드</div></div>
+    </div>
+  </section>
+
+  <section id="sec-back">
+    <h2>뒷태 <span class="cnt">5</span></h2>
+    <div class="grid">
+      <div class="card" data-cap="크림 니트 — 북카페 룩백"><img loading="lazy" decoding="async" src="img/th/seoyun-b1.webp" alt="서윤 뒷태 1"><div class="cap">크림 니트 — 북카페 룩백</div></div>
+      <div class="card" data-cap="에메랄드 새틴 — 계단실 룩백"><img loading="lazy" decoding="async" src="img/th/seoyun-b2.webp" alt="서윤 뒷태 2"><div class="cap">에메랄드 새틴 — 계단실 룩백</div></div>
+      <div class="card" data-cap="와인 벨벳 — 레스토랑 복도 룩백"><img loading="lazy" decoding="async" src="img/th/seoyun-b3.webp" alt="서윤 뒷태 3"><div class="cap">와인 벨벳 — 레스토랑 복도 룩백</div></div>
+      <div class="card" data-cap="화이트 니트 — 꽃집 룩백"><img loading="lazy" decoding="async" src="img/th/seoyun-b4.webp" alt="서윤 뒷태 4"><div class="cap">화이트 니트 — 꽃집 룩백</div></div>
+      <div class="card" data-cap="차콜 — 밤거리 룩백"><img loading="lazy" decoding="async" src="img/th/seoyun-b5.webp" alt="서윤 뒷태 5"><div class="cap">차콜 — 밤거리 룩백</div></div>
+    </div>
+  </section>
+</main>
+<footer>by 고잉</footer>
+
+<div id="lb" role="dialog" aria-modal="true">
+  <div class="stage">
+    <img id="lbImg" alt="">
+    <button class="navbtn prev" id="lbPrev" aria-label="이전">‹</button>
+    <button class="navbtn next" id="lbNext" aria-label="다음">›</button>
+    <button class="close" id="lbClose" aria-label="닫기">×</button>
+  </div>
+  <div class="bar"><span class="cap" id="lbCap"></span><span class="count" id="lbCount"></span></div>
+</div>
+
+<script>
+(function(){
+  var items = [];
+  function addItem(src, cap){ items.push({src: src, cap: cap || ''}); }
+  addItem('img/seoyun-main.webp', document.querySelector('.hero').dataset.cap);
+  document.querySelectorAll('.card').forEach(function(c){
+    var img = c.querySelector('img');
+    addItem(img.getAttribute('src').replace('img/th/', 'img/'), c.dataset.cap);
+  });
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
+      lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount'),
+      idx = 0, touchX = null;
+  function show(i){
+    idx = (i + items.length) % items.length;
+    lbImg.src = items[idx].src;
+    lbCap.textContent = items[idx].cap;
+    lbCount.textContent = (idx + 1) + ' / ' + items.length;
+    var nxt = items[(idx + 1) % items.length], pre = new Image(); pre.src = nxt.src;
+  }
+  function open(i){ show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelector('.hero').addEventListener('click', function(){ open(0); });
+  document.querySelectorAll('.card').forEach(function(c, i){ c.addEventListener('click', function(){ open(i + 1); }); });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(idx + 1); });
+  lb.querySelector('.stage').addEventListener('click', function(e){ if (e.target === lbImg || e.target.classList.contains('stage')) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  lb.addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, {passive: true});
+  lb.addEventListener('touchend', function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (dx > 50) show(idx - 1); else if (dx < -50) show(idx + 1);
+    touchX = null;
+  }, {passive: true});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
