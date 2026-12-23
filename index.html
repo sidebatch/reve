@@ -50,7 +50,7 @@
 <header>
   <h1>서윤</h1>
   <div class="sub">단발 소녀의 일상 · 수영장 · 뒷태 컷 모음 (총 16컷)</div>
-  <div class="ver">버전 3</div>
+  <div class="ver">버전 4</div>
   <nav>
     <a href="#sec-daily">일상</a>
     <a href="#sec-pool">수영장</a>
@@ -124,8 +124,14 @@
     lbCount.textContent = (idx + 1) + ' / ' + items.length;
     var nxt = items[(idx + 1) % items.length], pre = new Image(); pre.src = nxt.src;
   }
-  function open(i){ show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
-  function close(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  function open(i){
+    show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden';
+    history.pushState({lb: 1}, '');
+  }
+  function doClose(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  function close(){ if (lb.classList.contains('open')) history.back(); }
+  window.addEventListener('popstate', function(){ if (lb.classList.contains('open')) doClose(); });
+  history.pushState({guard: 1}, '');
   document.querySelector('.hero').addEventListener('click', function(){ open(0); });
   document.querySelectorAll('.card').forEach(function(c, i){ c.addEventListener('click', function(){ open(i + 1); }); });
   document.getElementById('lbClose').addEventListener('click', close);
