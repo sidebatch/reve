@@ -49,7 +49,7 @@
 <body>
 <header>
   <h1>서윤</h1>
-  <div class="sub">단발 소녀의 일상 · 수영장 · 뒷태 컷 모음 (총 66컷) · 버전 8</div>
+  <div class="sub">단발 소녀의 일상 · 수영장 · 뒷태 컷 모음 (총 66컷) · 버전 9</div>
   <nav>
     <a href="#sec-daily">일상</a>
     <a href="#sec-pool">수영장</a>
@@ -142,7 +142,7 @@
     </div>
   </section>
 </main>
-<footer>사진을 누르면 크게 볼 수 있어요<br>Rêve · 버전 8 · sidebatch</footer>
+<footer>사진을 누르면 크게 볼 수 있어요<br>Rêve · 버전 9 · sidebatch</footer>
 
 <div id="lb" role="dialog" aria-modal="true">
   <div class="stage">
@@ -201,10 +201,16 @@
     touchX = null;
   }, {passive: true});
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function(reg){
+      reg.update();
+      document.addEventListener('visibilitychange', function(){
+        if (document.visibilityState === 'visible') reg.update();
+      });
+    }).catch(function(){});
     var refreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', function(){
-      if (refreshing) return; refreshing = true; location.reload();
+      if (!hadController || refreshing) return; refreshing = true; location.reload();
     });
   }
 })();
