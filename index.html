@@ -42,15 +42,16 @@
   #lb .cap { font-size: 14px; }
   #lb .count { font-size: 12px; color: #a99a7a; }
   #lb button { background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 999px; width: 44px; height: 44px; font-size: 20px; cursor: pointer; }
-  #lb .navbtn { position: absolute; top: 50%; transform: translateY(-50%); }
+  #lb .navbtn { position: absolute; top: 50%; transform: translateY(-50%); width: 60px; height: 60px; font-size: 28px; font-weight: 700; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.35); }
   #lb .prev { left: 10px; } #lb .next { right: 10px; }
   #lb .close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 10px; }
+  #lb .dl { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 62px; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; background: rgba(0,0,0,.55); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
 </style>
 </head>
 <body>
 <header>
   <h1>서윤</h1>
-  <div class="sub">NEW 84 · 원피스 · 슬립·홀터 · 니트 · 데님 · 크롭·미니 · 오프숄더 · 운동 · 일상 · 수영장 · 뒷태 (총 570컷) · 버전 23</div>
+  <div class="sub">NEW 84 · 원피스 · 슬립·홀터 · 니트 · 데님 · 크롭·미니 · 오프숄더 · 운동 · 일상 · 수영장 · 뒷태 (총 570컷) · 버전 24</div>
   <nav>
     <a href="#sec-new">NEW</a>
     <a href="#sec-dress">원피스</a>
@@ -696,13 +697,14 @@
     </div>
   </section>
 </main>
-<footer>사진을 누르면 크게 볼 수 있어요<br>Rêve · 버전 23 · sidebatch</footer>
+<footer>사진을 누르면 크게 볼 수 있어요<br>Rêve · 버전 24 · sidebatch</footer>
 
 <div id="lb" role="dialog" aria-modal="true">
   <div class="stage">
     <img id="lbImg" alt="" fetchpriority="high" decoding="async">
     <button class="navbtn prev" id="lbPrev" aria-label="이전">‹</button>
     <button class="navbtn next" id="lbNext" aria-label="다음">›</button>
+    <a class="dl" id="lbDown" href="#" download aria-label="사진 다운로드">↓ 다운로드</a>
     <button class="close" id="lbClose" aria-label="닫기">×</button>
   </div>
   <div class="bar"><span class="cap" id="lbCap"></span><span class="count" id="lbCount"></span></div>
@@ -710,20 +712,24 @@
 
 <script>
 (function(){
-  var items = [];
-  function addItem(src, cap){ items.push({src: src, cap: cap || ''}); }
-  addItem('img/seoyun-main.webp', document.querySelector('.hero').dataset.cap);
+  var items = [], els = [];
+  function addItem(src, cap, el){ items.push({src: src, cap: cap || ''}); els.push(el || null); }
+  var heroEl = document.querySelector('.hero');
+  addItem('img/seoyun-main.webp', heroEl.dataset.cap, heroEl);
   document.querySelectorAll('.card').forEach(function(c){
     var img = c.querySelector('img');
-    addItem(img.getAttribute('src').replace('img/th/', 'img/'), c.dataset.cap);
+    addItem(img.getAttribute('src').replace('img/th/', 'img/'), c.dataset.cap, c);
   });
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
       lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount'),
+      lbDown = document.getElementById('lbDown'),
       idx = 0, touchX = null;
   function show(i){
     idx = (i + items.length) % items.length;
     var src = items[idx].src;
     lbImg.src = src;
+    lbDown.href = src;
+    lbDown.setAttribute('download', src.split('/').pop());
     lbCap.textContent = items[idx].cap;
     lbCount.textContent = (idx + 1) + ' / ' + items.length;
     // 로딩이 멈추면(스크롤로 건너뛴 먼 사진 등) 새 요청으로 다시 불러온다
@@ -744,13 +750,18 @@
     show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden';
     history.pushState({lb: 1}, '');
   }
-  function doClose(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  function doClose(){
+    lb.classList.remove('open'); document.body.style.overflow = '';
+    var el = els[idx];
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+  }
   function close(){ if (lb.classList.contains('open')) history.back(); }
   window.addEventListener('popstate', function(){ if (lb.classList.contains('open')) doClose(); });
   history.pushState({guard: 1}, '');
   document.querySelector('.hero').addEventListener('click', function(){ open(0); });
   document.querySelectorAll('.card').forEach(function(c, i){ c.addEventListener('click', function(){ open(i + 1); }); });
   document.getElementById('lbClose').addEventListener('click', close);
+  lbDown.addEventListener('click', function(e){ e.stopPropagation(); });
   document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
   document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(idx + 1); });
   lb.querySelector('.stage').addEventListener('click', function(e){ if (e.target === lbImg || e.target.classList.contains('stage')) close(); });
