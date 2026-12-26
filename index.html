@@ -32,6 +32,13 @@
   .badge { position: absolute; top: 8px; left: 8px; z-index: 2; background: #d64541; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 8px; border-radius: 999px; box-shadow: 0 1px 4px rgba(0,0,0,.25); pointer-events: none; }
   .card img { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; }
   .card .cap { font-size: 12px; color: #6d5f45; padding: 7px 9px 9px; line-height: 1.35; }
+  .card.marked { outline: 3px solid #d64541; outline-offset: -3px; }
+  .card.marked::after { content: '✕ 제거 표시'; position: absolute; inset: 0; background: rgba(214,69,65,.38); color: #fff; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 4px rgba(0,0,0,.4); pointer-events: none; }
+  .markbar { margin-top: 10px; display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .markbar button { font: inherit; font-size: 13px; color: #6d5f45; background: #fffdf8; border: 1px solid #ddd0b4; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .markbar button.on { background: #d64541; border-color: #d64541; color: #fff; font-weight: 700; }
+  body.marking .card { outline: 1px dashed rgba(214,69,65,.5); outline-offset: -1px; }
+  body.marking .card.marked { outline: 3px solid #d64541; outline-offset: -3px; }
   footer { text-align: center; font-size: 12px; color: #b3a586; padding: 24px 0 34px; }
   /* lightbox */
   #lb { position: fixed; inset: 0; z-index: 50; background: rgba(18,15,10,.96); display: none; flex-direction: column; }
@@ -46,12 +53,14 @@
   #lb .prev { left: 10px; } #lb .next { right: 10px; }
   #lb .close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 10px; }
   #lb .dl { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 62px; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; background: rgba(0,0,0,.55); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  #lb #lbMark { width: auto; height: 36px; padding: 0 14px; font-size: 13px; }
+  #lb #lbMark.on { background: #d64541; }
 </style>
 </head>
 <body>
 <header>
   <h1>서윤</h1>
-  <div class="sub">NEW 152 · 원피스 · 슬립·홀터 · 니트 · 데님 · 크롭·미니 · 오프숄더 · 운동 · 일상 · 수영장 · 뒷태 (총 638컷) · 버전 33</div>
+  <div class="sub">NEW 152 · 원피스 · 슬립·홀터 · 니트 · 데님 · 크롭·미니 · 오프숄더 · 운동 · 일상 · 수영장 · 뒷태 (총 638컷) · 버전 34</div>
   <nav>
     <a href="#sec-new">NEW</a>
     <a href="#sec-dress">원피스</a>
@@ -65,6 +74,11 @@
     <a href="#sec-pool">수영장</a>
     <a href="#sec-back">뒷태</a>
   </nav>
+  <div class="markbar">
+    <button id="markToggle" type="button">제거 표시 모드</button>
+    <button id="markCopy" type="button" hidden>목록 복사</button>
+    <button id="markClear" type="button" hidden>표시 지우기</button>
+  </div>
 </header>
 <main>
   <div class="hero" data-cap="서윤 메인 — 크림 니트, 북카페"><img src="img/seoyun-main.webp" alt="서윤 메인 사진"></div>
@@ -765,7 +779,7 @@
     </div>
   </section>
 </main>
-<footer>사진을 누르면 크게 볼 수 있어요<br>Rêve · 버전 33 · sidebatch</footer>
+<footer>사진을 누르면 크게 볼 수 있어요<br>Rêve · 버전 34 · sidebatch</footer>
 
 <div id="lb" role="dialog" aria-modal="true">
   <div class="stage">
@@ -775,7 +789,7 @@
     <a class="dl" id="lbDown" href="#" download aria-label="사진 다운로드">↓ 다운로드</a>
     <button class="close" id="lbClose" aria-label="닫기">×</button>
   </div>
-  <div class="bar"><span class="cap" id="lbCap"></span><span class="count" id="lbCount"></span></div>
+  <div class="bar"><span class="cap" id="lbCap"></span><button id="lbMark" type="button">제거 표시</button><span class="count" id="lbCount"></span></div>
 </div>
 
 <script>
@@ -800,6 +814,7 @@
     lbDown.setAttribute('download', src.split('/').pop());
     lbCap.textContent = items[idx].cap;
     lbCount.textContent = (idx + 1) + ' / ' + items.length;
+    updLbMark();
     // 로딩이 멈추면(스크롤로 건너뛴 먼 사진 등) 새 요청으로 다시 불러온다
     clearTimeout(lbImg._wd);
     lbImg._wd = setTimeout(function(){
@@ -826,8 +841,8 @@
   function close(){ if (lb.classList.contains('open')) history.back(); }
   window.addEventListener('popstate', function(){ if (lb.classList.contains('open')) doClose(); });
   history.pushState({guard: 1}, '');
-  document.querySelector('.hero').addEventListener('click', function(){ open(0); });
-  document.querySelectorAll('.card').forEach(function(c, i){ c.addEventListener('click', function(){ open(i + 1); }); });
+  document.querySelector('.hero').addEventListener('click', function(){ if (markingOn()) return; open(0); });
+  document.querySelectorAll('.card').forEach(function(c, i){ c.addEventListener('click', function(){ if (markingOn()) { toggleMark(c); return; } open(i + 1); }); });
   document.getElementById('lbClose').addEventListener('click', close);
   lbDown.addEventListener('click', function(e){ e.stopPropagation(); });
   document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
@@ -846,6 +861,53 @@
     if (dx > 50) show(idx - 1); else if (dx < -50) show(idx + 1);
     touchX = null;
   }, {passive: true});
+  // 제거 표시: 이 기기에 저장해 두고, 목록을 복사해 보내면 한 번에 제거한다
+  var MKEY = 'reve-remove-marks';
+  var marks = [];
+  try { marks = JSON.parse(localStorage.getItem(MKEY) || '[]'); } catch(e) { marks = []; }
+  var markToggle = document.getElementById('markToggle'),
+      markCopy = document.getElementById('markCopy'),
+      markClear = document.getElementById('markClear'),
+      lbMark = document.getElementById('lbMark');
+  function fileOf(card){ var img = card.querySelector('img'); return img.getAttribute('src').replace('img/th/', 'img/').split('/').pop(); }
+  function saveMarks(){ try { localStorage.setItem(MKEY, JSON.stringify(marks)); } catch(e){} }
+  function markingOn(){ return document.body.classList.contains('marking'); }
+  function updLbMark(){
+    var on = idx > 0 && marks.indexOf(items[idx].src.split('/').pop()) >= 0;
+    lbMark.textContent = on ? '제거 표시됨 (해제)' : '제거 표시';
+    lbMark.classList.toggle('on', on);
+  }
+  function refreshMarkUI(){
+    document.querySelectorAll('.card').forEach(function(c){ c.classList.toggle('marked', marks.indexOf(fileOf(c)) >= 0); });
+    markToggle.textContent = markingOn() ? '표시 모드 끄기' : '제거 표시 모드';
+    if (marks.length) markToggle.textContent += ' · ' + marks.length + '개 표시됨';
+    markToggle.classList.toggle('on', markingOn());
+    markCopy.hidden = !(markingOn() || marks.length);
+    markClear.hidden = !(markingOn() || marks.length);
+    updLbMark();
+  }
+  function toggleMark(card){
+    if (!card) return;
+    var f = fileOf(card), i = marks.indexOf(f);
+    if (i >= 0) marks.splice(i, 1); else marks.push(f);
+    saveMarks(); refreshMarkUI();
+  }
+  markToggle.addEventListener('click', function(){ document.body.classList.toggle('marking'); refreshMarkUI(); });
+  markClear.addEventListener('click', function(){
+    if (!marks.length) return;
+    if (confirm('표시한 ' + marks.length + '개를 전부 지울까요?')) { marks = []; saveMarks(); refreshMarkUI(); }
+  });
+  markCopy.addEventListener('click', function(){
+    var text = marks.join(', ');
+    function done(){ markCopy.textContent = '복사됨'; setTimeout(function(){ markCopy.textContent = '목록 복사'; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+    else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand('copy'); } catch(e){} ta.remove(); done();
+    }
+  });
+  lbMark.addEventListener('click', function(e){ e.stopPropagation(); if (idx > 0) toggleMark(els[idx]); });
+  refreshMarkUI();
   if ('serviceWorker' in navigator) {
     var hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function(reg){
