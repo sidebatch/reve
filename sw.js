@@ -1,4 +1,4 @@
-const CACHE = 'seoyun-album-v44';
+const CACHE = 'seoyun-album-v45';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon-generic-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
